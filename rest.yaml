@@ -1,0 +1,90 @@
+- resource: http://192.168.0.178/econet/regParams
+  authentication: basic
+  username: "admin"
+  password: "admin"
+  scan_interval: 30
+  sensor:
+    - name: "Grant Outside Temp"
+      unique_id: "grant_outside_temp"
+      value_template: "{{ value_json['curr']['TempWthr'] | float | round(2) }}"
+      unit_of_measurement: "°C"
+
+    - name: "Grant System Pressure"
+      unique_id: "grant system pressure"
+      value_template: "{{ value_json.tilesParams[76][0][0][0] }}"
+      unit_of_measurement: "bar"
+
+    - name: "Grant circuit1 temp"
+      unique_id: "grant circuit1 temp"
+      value_template: "{{ value_json['curr']['Circuit1thermostat'] | float | round(2) }}"
+      unit_of_measurement: "°C"
+
+- resource: http://192.168.0.178/econet/editParams
+  authentication: basic
+  username: "admin"
+  password: "admin"
+  scan_interval: 31
+  sensor:
+    - name: "Grant COP"
+      unique_id: "grant_cop"
+      value_template: "{{ value_json['informationParams']['221'][1][0][0] | float | round(2) }}"
+      state_class: measurement
+
+    - name: "Grant SCOP"
+      unique_id: "grant_scop"
+      value_template: "{{ value_json['informationParams']['222'][1][0][0] | float | round(2) }}"
+
+    - name: "Grant Target Temp"
+      unique_id: "grant_target_temp"
+      value_template: "{{ value_json['informationParams']['12'][1][0][0] | float | round(1) }}"
+      unit_of_measurement: "°C"
+
+    - name: "Grant Outlet Temp"
+      unique_id: "grant_outlet_temp"
+      value_template: "{{ value_json['informationParams']['14'][1][0][0] | float | round(1) }}"
+      unit_of_measurement: "°C"
+
+    - name: "Grant Inlet Temp"
+      unique_id: "grant_inlet_temp"
+      value_template: "{{ value_json['informationParams']['15'][1][0][0] | float | round(1) }}"
+      unit_of_measurement: "°C"
+
+    - name: "Grant Fan Speed"
+      unique_id: "grant_fan_speed"
+      value_template: "{{ value_json['informationParams']['22'][1][0][0] }}"
+      unit_of_measurement: "RPM"
+
+    - name: "Grant HW Set Temp"
+      unique_id: "grant_hwset"
+      value_template: "{{ value_json['informationParams']['62'][1][0][0] }}"
+      unit_of_measurement: "°C"
+
+    - name: "Grant HW Actual Temp"
+      unique_id: "grant_hwactual"
+      value_template: "{{ value_json['informationParams']['61'][1][0][0] }}"
+      unit_of_measurement: "°C"
+
+    - name: "Grant Circuit1 Curve"
+      unique_id: "grant_circuit1_curve"
+      value_template: "{{ value_json['data']['273']['value'] | float | round(1) }}"
+      state_class: measurement
+
+    - name: "Grant Circuit 1 Shift"
+      unique_id: "grant_circuit1_shift"
+      value_template: "{{ value_json['data']['275']['value'] }}"
+
+    - name: "Grant Circuit 1 Comfort Temp"
+      unique_id: "grant_circuit1_comfort"
+      value_template: "{{ value_json['data']['238']['value'] }}"
+
+    - name: "Grant Circuit 1 Eco Temp"
+      unique_id: "grant_circuit1_eco"
+      value_template: "{{ value_json['data']['239']['value'] }}"
+
+    - name: "Grant Circuit 1 Work State"
+      unique_id: "grant_circuit1_workstate"
+      value_template: "{{ value_json['data']['236']['value'] }}"
+
+    - name: "Grant Workstste2"
+      unique_id: "grant_workstate2"
+      value_template: "{{ value_json['data']['162']['value'] }}"
