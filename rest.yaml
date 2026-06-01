@@ -1,4 +1,4 @@
-- resource: http://192.168.0.178/econet/regParams
+- resource: http://192.168.0.234/econet/regParams
   authentication: basic
   username: "admin"
   password: "admin"
@@ -19,7 +19,7 @@
       value_template: "{{ value_json['curr']['Circuit1thermostat'] | float | round(2) }}"
       unit_of_measurement: "°C"
 
-- resource: http://192.168.0.178/econet/editParams
+- resource: http://192.168.0.234/econet/editParams
   authentication: basic
   username: "admin"
   password: "admin"
@@ -88,3 +88,7 @@
     - name: "Grant Workstste2"
       unique_id: "grant_workstate2"
       value_template: "{{ value_json['data']['162']['value'] }}"
+
+    - name: "Grant DHW Boost"
+      unique_id: "grant_dhwboost"
+      value_template: "{{ value_json['data']['115']['value'] }}"
