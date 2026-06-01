@@ -1,35 +1,50 @@
 send_econet_comfort:
-  url: "http://192.168.0.178/econet/newParam?newParamName=275&newParamValue={{ states('input_number.hp_shift_comfort') | int}}"
+  url: "http://192.168.0.234/econet/newParam?newParamName=275&newParamValue={{ states('input_number.hp_shift_comfort') | int}}"
   username: "admin"
   password: "admin"
   method: GET
 send_econet_eco:
-  url: "http://192.168.0.178/econet/newParam?newParamName=275&newParamValue={{ states('input_number.hp_shift_eco') | int }}"
+  url: "http://192.168.0.234/econet/newParam?newParamName=275&newParamValue={{ states('input_number.hp_shift_eco') | int }}"
   username: "admin"
   password: "admin"
   method: GET
 send_econet_param_curve:
-  url: "http://192.168.0.178/econet/newParam?newParamName=273&newParamValue={{ states('input_number.hp_weather_curve')}}"
+  url: "http://192.168.0.234/econet/newParam?newParamName=273&newParamValue={{ states('input_number.hp_weather_curve')}}"
   username: "admin"
   password: "admin"
   method: GET
 send_econet_param_shift:
-  url: "http://192.168.0.178/econet/newParam?newParamName=275&newParamValue={{ states('input_number.hp_weather_shift') | int}}"
+  url: "http://192.168.0.234/econet/newParam?newParamName=275&newParamValue={{ states('input_number.hp_weather_shift') | int}}"
   username: "admin"
   password: "admin"
   method: GET
 send_econet_param_comfort:
-  url: "http://192.168.0.178/econet/newParam?newParamName=238&newParamValue={{ states('input_number.house_comfort_temp') }}"
+  url: "http://192.168.0.234/econet/newParam?newParamName=238&newParamValue={{ states('input_number.house_comfort_temp') }}"
   username: "admin"
   password: "admin"
   method: GET
 send_econet_param_eco:
-  url: "http://192.168.0.178/econet/newParam?newParamName=239&newParamValue={{ states('input_number.house_eco_temp') }}"
+  url: "http://192.168.0.234/econet/newParam?newParamName=239&newParamValue={{ states('input_number.house_eco_temp') }}"
   username: "admin"
   password: "admin"
   method: GET
 send_econet_param_hwset:
-  url: "http://192.168.0.178/econet/newParam?newParamName=103&newParamValue={{ states('input_number.house_hw_set_temp') | int}}"
+  url: "http://192.168.0.234/econet/newParam?newParamName=103&newParamValue={{ states('input_number.house_hw_set_temp') | int}}"
+  username: "admin"
+  password: "admin"
+  method: GET
+send_econet_param_dhwboost:
+  url: "http://192.168.0.234/econet/newParam?newParamName=115&newParamValue={{ states('input_number.house_hw_boost') | int}}"
+  username: "admin"
+  password: "admin"
+  method: GET
+send_econet_param_dhwboost_on:
+  url: "http://192.168.0.234/econet/newParam?newParamName=115&newParamValue=1"
+  username: "admin"
+  password: "admin"
+  method: GET
+send_econet_param_dhwboost_off:
+  url: "http://192.168.0.234/econet/newParam?newParamName=115&newParamValue=0"
   username: "admin"
   password: "admin"
   method: GET
